@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+ 
+  <head>
+    <meta charset="UTF-8" />
+    <title>GS ITM - SAP 게시판 연습과제</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+
+  <body class="sap-app-body">
+    <div class="sap-shell">
+      <!-- 왼쪽 메뉴 -->
+      <aside class="sap-sidebar" id="sidebarArea">
+        <header class="nav-header">
+          <span class="nav-title">GS ITM 게시판 By 백기현</span>
+        </header>
+
+        <nav class="sap-cmd-bar">
+          <button id="btnSearch" class="btn-check" title="조회"></button>
+          <div class="cmd-field">
+            <input
+              id="searchWord"
+              type="text"
+              placeholder="제목 및 작성자 검색..."
+              autocomplete="off"
+            />
+          </div>
+          <div class="v-sep"></div>
+          <button id="btnGoHome" class="btn-back" title="메인으로"></button>
+        </nav>
+
+        <div class="sap-tree">
+          <ul class="tree-root">
+            <li class="node folder open" id="rootFolder">
+              <span class="tree-twist" id="arrowBtn">▼</span>
+              <span class="icon-folder"></span>
+              <span class="label">ZBOARD_LIST <em id="sideCnt">(0)</em></span>
+              <ul id="treeItems" class="tree-content-list"></ul>
+            </li>
+          </ul>
+        </div>
+      </aside>
+      <!-- 왼쪽 메뉴 -->
+
+      <!-- 오른쪽 메뉴 -->
+      <main class="sap-workspace">
+        <div class="sap-frame">
+          <header class="sap-title-bar">
+            <span id="pageMainTitle">게시판 메인</span>
+          </header>
+
+          <section id="viewArea" class="sap-pane">
+            <div class="alv-header" id="alvBar">
+              <span class="alv-summary"
+                >전체 게시글 수 <em id="mainCnt">(0)</span
+              >
+              <div class="alv-tools"><span>⁝</span></div>
+            </div>
+
+            <div id="gridTable" class="alv-grid-wrapper">
+              <table class="alv-table">
+                <thead>
+                  <tr>
+                    <th style="width: 50px; text-align: center">No.</th>
+                    <th>제목 (Subject)</th>
+                    <th style="width: 100px">작성자</th>
+                    <th style="width: 120px">날짜</th>
+                  </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+              </table>
+            </div>
+
+            <article id="detailPage" class="post-detail" style="display: none">
+              <h1 id="detTitle"></h1>
+              <div class="meta">
+                작성자: <span id="detUser" style="font-weight: bold"></span> |
+                날짜: <span id="detDate"></span>
+              </div>
+              <hr class="sap-hr" />
+              <div class="body" id="detBody"></div>
+              <div class="sap-btn-group">
+                <button id="btnEdit" class="sap-btn">수정</button>
+                <button id="btnDelete" class="sap-btn danger">삭제</button>
+                <button id="btnToList" class="sap-btn highlight">
+                  목록으로
+                </button>
+              </div>
+            </article>
+
+            <div class="sap-pagination" id="pagingBox"></div>
+          </section>
+
+          <section id="formArea" class="sap-pane" style="display: none">
+            <div class="sap-status-header">
+              <span
+                >현재 상태: <strong id="statusLabel">New Entry</strong></span
+              >
+            </div>
+            <div class="sap-form">
+              <div class="f-row">
+                <label>작성자</label>
+                <input type="text" id="inpUser" class="sap-input" />
+              </div>
+              <div class="f-row">
+                <label>제 &nbsp; 목</label>
+                <input type="text" id="inpTitle" class="sap-input" />
+              </div>
+              <div class="f-row vertical">
+                <label>상세내용</label>
+                <textarea id="inpBody" class="sap-editor"></textarea>
+              </div>
+            </div>
+            <div class="sap-btn-group">
+              <button id="btnSave" class="sap-btn highlight">저장(Save)</button>
+              <button id="btnCancel" class="sap-btn">취소</button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+<!-- 오른쪽 메뉴 -->
+    <!-- 마우스 우클릭 이벤트 -->
+    <div id="ctxMenu" class="sap-ctx-menu" style="display: none">
+      <div class="ctx-item" data-act="new">📄 새 글 작성</div>
+      <div class="ctx-item" data-act="edit">📝 수정하기</div>
+      <div class="ctx-item" data-act="delete">❌ 삭제하기</div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
